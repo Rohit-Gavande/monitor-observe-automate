@@ -1,0 +1,9 @@
+---
+- hosts: workers
+  become: yes
+  roles:
+    - node_exporter
+    - cadvisor
+    - prometheus
+    - grafana
+

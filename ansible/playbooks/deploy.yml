@@ -1,0 +1,51 @@
+---
+- name: Deploy Notes App on Worker-1
+  hosts: worker1
+  become: yes
+  tasks:
+    - name: Create app directory for Notes App
+      file:
+        path: /home/ubuntu/apps/notes-app
+        state: directory
+
+    - name: Create docker-compose.yml for Notes App
+      copy:
+        dest: /home/ubuntu/apps/notes-app/docker-compose.yml
+        content: |
+          version: "3.8"
+          services:
+            notes-app:
+              image: rohitgavande45/notes-app:latest
+              ports:
+                - "8000:80"
+
+    - name: Run Notes App with Docker Compose
+      community.docker.docker_compose_v2:
+        project_src: /home/ubuntu/apps/notes-app
+        state: present
+
+- name: Deploy Nginx Frontend on Worker-2
+  hosts: worker2
+  become: yes
+  tasks:
+    - name: Create app directory for Nginx App
+      file:
+        path: /home/ubuntu/apps/nginx-frontend
+        state: directory
+
+    - name: Create docker-compose.yml for Nginx App
+      copy:
+        dest: /home/ubuntu/apps/nginx-frontend/docker-compose.yml
+        content: |
+          version: "3.8"
+          services:
+            nginx-app:
+              image: rohitgavande45/nginx-frontend:latest
+              ports:
+                - "80:80"
+
+    - name: Run Nginx App with Docker Compose
+      community.docker.docker_compose_v2:
+        project_src: /home/ubuntu/apps/nginx-frontend
+        state: present
+

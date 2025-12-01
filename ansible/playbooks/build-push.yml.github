@@ -1,0 +1,33 @@
+---
+- name: Build and Push Docker Images
+  hosts: master
+  become: yes
+  vars:
+    dockerhub_username: "YOUR_DOCKER_USERNAME_HERE"
+    dockerhub_password: "YOUR_DOCKER_PASSWORD_HERE"
+
+  tasks:
+    - name: Gather facts
+      ansible.builtin.setup:
+
+    - name: Login to Docker Hub
+      community.docker.docker_login:
+        username: "{{ dockerhub_username }}"
+        password: "{{ dockerhub_password }}"
+
+    - name: Build and Push Notes App Docker image
+      community.docker.docker_image:
+        name: "{{ dockerhub_username }}/notes-app:latest"
+        source: build
+        build:
+          path: ../apps/notes-app
+        push: yes
+
+    - name: Build and Push Nginx Frontend Docker image
+      community.docker.docker_image:
+        name: "{{ dockerhub_username }}/nginx-frontend:latest"
+        source: build
+        build:
+          path: ../apps/nginx-frontend-app
+        push: yes
+

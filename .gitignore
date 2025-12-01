@@ -1,0 +1,22 @@
+# Terraform state files
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+
+# SSH keys
+*.pem
+
+# Logs
+*.log
+
+# Python cache
+__pycache__/
+
+# Node modules
+node_modules/
+
+# MacOS files
+.DS_Store
+
+# Ansible playbooks with real secrets
+ansible/playbooks/build-push.yml
+
